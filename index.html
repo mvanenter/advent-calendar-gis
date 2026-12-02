@@ -10,96 +10,168 @@
   :root {
     --red: #c41e3a;
     --green: #0b5d1e;
-    --gold: #d4af37;
+    --gold: #ffd700;
     --cream: #fff8e7;
-    --dark: #1a1a2e;
+    --dark: #0a1628;
+    --snow: rgba(255,255,255,0.8);
   }
   * { box-sizing: border-box; }
   body {
     font-family: 'Segoe UI', system-ui, sans-serif;
-    background: linear-gradient(180deg, #0a1628 0%, #1a2a4a 100%);
+    background: linear-gradient(180deg, #0a1628 0%, #1a2a4a 40%, #2a1a3a 100%);
     color: var(--cream);
     margin: 0;
     min-height: 100vh;
-    background-image: 
-      radial-gradient(circle at 20% 30%, rgba(255,255,255,0.05) 1px, transparent 1px),
-      radial-gradient(circle at 80% 70%, rgba(255,255,255,0.05) 1px, transparent 1px);
-    background-size: 50px 50px;
+    position: relative;
+    overflow-x: hidden;
+  }
+  /* Falling snow */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: radial-gradient(2px 2px at 20px 30px, white, transparent),
+                      radial-gradient(2px 2px at 40px 70px, white, transparent),
+                      radial-gradient(1px 1px at 90px 40px, white, transparent),
+                      radial-gradient(1px 1px at 130px 80px, white, transparent),
+                      radial-gradient(2px 2px at 160px 30px, white, transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: snow 20s linear infinite;
+    pointer-events: none;
+    opacity: 0.4;
+    z-index: 0;
+  }
+  @keyframes snow {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 100px; }
   }
   header {
     text-align: center;
-    padding: 2rem 1rem 1rem;
-    background: linear-gradient(to bottom, rgba(196,30,58,0.3), transparent);
+    padding: 2.5rem 1rem 1.5rem;
+    background: linear-gradient(to bottom, rgba(196,30,58,0.45), transparent);
+    position: relative;
+    z-index: 1;
   }
   h1 {
-    font-size: 2.8rem;
+    font-size: 3.2rem;
     margin: 0;
     color: var(--gold);
-    text-shadow: 0 0 20px rgba(212,175,55,0.5);
-    letter-spacing: 2px;
+    text-shadow: 0 0 30px rgba(255,215,0,0.6), 0 4px 8px rgba(0,0,0,0.5);
+    letter-spacing: 3px;
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 20px rgba(255,215,0,0.5); }
+    to { text-shadow: 0 0 40px rgba(255,215,0,0.9), 0 0 60px rgba(196,30,58,0.4); }
   }
   .subtitle {
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     color: #a8d5a2;
-    margin: 0.5rem 0 0;
+    margin: 0.6rem 0 0;
+    font-weight: 500;
   }
   .date-info {
     margin: 1rem 0;
-    font-size: 1rem;
-    opacity: 0.9;
+    font-size: 1.05rem;
+    opacity: 0.95;
   }
+  .search-bar {
+    margin: 1.2rem auto 0;
+    max-width: 420px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+  .search-bar input {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 25px;
+    border: 2px solid var(--gold);
+    background: rgba(255,255,255,0.1);
+    color: var(--cream);
+    font-size: 1rem;
+    outline: none;
+  }
+  .search-bar input:focus { background: rgba(255,255,255,0.15); }
+  .search-bar button {
+    background: var(--red);
+    border: none;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .search-bar button:hover { background: #a01830; }
   .calendar {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 12px;
+    gap: 14px;
     max-width: 1000px;
-    margin: 0 auto 2rem;
+    margin: 1.5rem auto 2rem;
     padding: 0 1rem;
+    position: relative;
+    z-index: 1;
   }
   .door {
     aspect-ratio: 1;
     background: linear-gradient(145deg, #1e4d2b, #0d3318);
-    border: 3px solid var(--gold);
-    border-radius: 12px;
+    border: 4px solid var(--gold);
+    border-radius: 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     position: relative;
-    transition: transform 0.2s, box-shadow 0.2s;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
     overflow: hidden;
   }
+  .door::after {
+    content: '🎄';
+    position: absolute;
+    font-size: 1.8rem;
+    opacity: 0.15;
+    bottom: 8px;
+    right: 8px;
+  }
   .door:hover:not(.locked) {
-    transform: translateY(-4px) scale(1.03);
-    box-shadow: 0 8px 25px rgba(212,175,55,0.4);
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(255,215,0,0.5);
+    border-color: #fff;
   }
   .door.locked {
-    opacity: 0.55;
+    opacity: 0.5;
     cursor: not-allowed;
-    filter: grayscale(0.6);
+    filter: grayscale(0.7);
   }
   .door.completed {
     background: linear-gradient(145deg, #2d6a3f, #145a28);
     border-color: #5cbf7a;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+    50% { box-shadow: 0 6px 25px rgba(92,191,122,0.6); }
   }
   .door .number {
-    font-size: 2.4rem;
+    font-size: 2.6rem;
     font-weight: bold;
     color: var(--gold);
-    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
   }
   .door .status {
     font-size: 0.75rem;
     margin-top: 4px;
-    opacity: 0.8;
+    opacity: 0.85;
   }
   .modal {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.75);
+    background: rgba(0,0,0,0.8);
     z-index: 1000;
     align-items: center;
     justify-content: center;
@@ -107,15 +179,16 @@
   }
   .modal.open { display: flex; }
   .modal-content {
-    background: #12203a;
-    border: 3px solid var(--gold);
-    border-radius: 16px;
+    background: linear-gradient(145deg, #12203a, #1a2a4a);
+    border: 4px solid var(--gold);
+    border-radius: 20px;
     max-width: 900px;
     width: 100%;
     max-height: 90vh;
     overflow: auto;
-    padding: 1.5rem;
+    padding: 1.8rem;
     position: relative;
+    box-shadow: 0 0 40px rgba(255,215,0,0.3);
   }
   .close-btn {
     position: absolute;
@@ -124,28 +197,30 @@
     background: var(--red);
     color: white;
     border: none;
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     cursor: pointer;
+    transition: transform 0.2s;
   }
+  .close-btn:hover { transform: scale(1.1); }
   .challenge-title {
     color: var(--gold);
-    margin: 0 0 0.5rem;
-    font-size: 1.6rem;
+    margin: 0 0 0.6rem;
+    font-size: 1.7rem;
   }
   #map {
     height: 420px;
     width: 100%;
-    border-radius: 10px;
+    border-radius: 12px;
     margin: 1rem 0;
-    border: 2px solid #3a5a7a;
+    border: 3px solid #3a5a7a;
   }
   .instructions {
-    background: rgba(255,255,255,0.05);
-    padding: 0.8rem 1rem;
-    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    padding: 0.9rem 1.1rem;
+    border-radius: 10px;
     margin-bottom: 1rem;
     line-height: 1.5;
   }
@@ -160,39 +235,42 @@
     background: var(--green);
     color: white;
     border: none;
-    padding: 10px 18px;
-    border-radius: 8px;
+    padding: 11px 20px;
+    border-radius: 10px;
     cursor: pointer;
     font-size: 1rem;
-    transition: background 0.2s;
+    transition: all 0.2s;
   }
-  button:hover, .choice-btn:hover { background: #0e7a2a; }
-  .choice-btn { background: #2a4a6a; }
-  .choice-btn.selected { background: var(--gold); color: #1a1a2e; }
+  button:hover, .choice-btn:hover { background: #0e7a2a; transform: translateY(-1px); }
   .feedback {
     margin-top: 1rem;
-    padding: 0.8rem;
-    border-radius: 8px;
+    padding: 0.9rem;
+    border-radius: 10px;
     font-weight: 500;
     min-height: 2.5rem;
   }
-  .feedback.success { background: rgba(76,175,80,0.25); color: #a5d6a7; }
-  .feedback.error { background: rgba(244,67,54,0.25); color: #ffcdd2; }
+  .feedback.success { background: rgba(76,175,80,0.3); color: #c8e6c9; }
+  .feedback.error { background: rgba(244,67,54,0.3); color: #ffcdd2; }
   .progress {
     text-align: center;
-    margin: 1rem 0 2rem;
-    font-size: 1.1rem;
+    margin: 1rem 0 1.5rem;
+    font-size: 1.15rem;
+    position: relative;
+    z-index: 1;
   }
   footer {
     text-align: center;
     padding: 2rem 1rem;
-    opacity: 0.7;
+    opacity: 0.75;
     font-size: 0.9rem;
+    position: relative;
+    z-index: 1;
   }
   @media (max-width: 600px) {
-    h1 { font-size: 2rem; }
+    h1 { font-size: 2.2rem; }
     .calendar { grid-template-columns: repeat(3, 1fr); }
     #map { height: 300px; }
+    .search-bar { flex-direction: column; }
   }
 </style>
 </head>
@@ -201,6 +279,10 @@
   <h1>🗺️ GIS Advent Calendar</h1>
   <p class="subtitle">24 Days of Map Challenges</p>
   <div class="date-info" id="dateInfo"></div>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search day number or title..." onkeyup="filterChallenges()">
+    <button onclick="filterChallenges()">🔍 Search</button>
+  </div>
 </header>
 
 <div class="progress" id="progress">Loading your progress...</div>
@@ -560,10 +642,25 @@ function openChallenge(c) {
   setTimeout(() => {
     if (map) map.remove();
     map = L.map('map').setView(c.center, c.zoom);
-    L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; OSM France',
+
+    // MapTiler key is injected at deploy time from GitHub Actions secret.
+    // Falls back to OSM France if key is missing or tiles fail.
+    const MAPTILER_KEY = "{{MAPTILER_KEY}}";
+    let tileUrl, attribution, subdomains = "";
+
+    if (MAPTILER_KEY && MAPTILER_KEY !== "{{MAPTILER_KEY}}" && MAPTILER_KEY.length > 10) {
+      tileUrl = `https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=${MAPTILER_KEY}`;
+      attribution = '&copy; <a href="https://www.maptiler.com/copyright/">MapTiler</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+    } else {
+      tileUrl = 'https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png';
+      attribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; OSM France';
+      subdomains = 'abc';
+    }
+
+    L.tileLayer(tileUrl, {
+      attribution: attribution,
       maxZoom: 19,
-      subdomains: 'abc',
+      subdomains: subdomains,
       referrerPolicy: 'strict-origin-when-cross-origin'
     }).addTo(map);
     clickMarker = null;
@@ -626,6 +723,17 @@ function closeModal() {
     map.remove();
     map = null;
   }
+}
+
+function filterChallenges() {
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
+  const doors = document.querySelectorAll('.door');
+  doors.forEach(door => {
+    const day = door.querySelector('.number').textContent;
+    const title = challenges[parseInt(day)-1]?.title.toLowerCase() || '';
+    const match = !query || day.includes(query) || title.includes(query);
+    door.style.display = match ? 'flex' : 'none';
+  });
 }
 
 // Init

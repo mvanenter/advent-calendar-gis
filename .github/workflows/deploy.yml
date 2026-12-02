@@ -1,0 +1,46 @@
+name: Deploy GIS Advent Calendar to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Inject MapTiler key
+        run: |
+          if [ -n "${{ secrets.MAPTILER_KEY }}" ]; then
+            sed -i "s/{{MAPTILER_KEY}}/${{ secrets.MAPTILER_KEY }}/g" index.html
+            echo "MapTiler key injected"
+          else
+            echo "No MAPTILER_KEY secret found — using OSM France fallback"
+          fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -272,6 +272,38 @@
     #map { height: 300px; }
     .search-bar { flex-direction: column; }
   }
+
+  /* Evergreen wrapping paper and a repeating strand of Christmas lights. */
+  body { background: radial-gradient(ellipse at top, #205747, #102f29 52%, #091f1c); }
+  header { background: linear-gradient(#65192d, #491828 65%, transparent); padding-top: 3.5rem; }
+  header::before {
+    content: ''; position: absolute; inset: 0 0 auto; height: 32px; pointer-events: none;
+    background:
+      radial-gradient(ellipse 5px 8px at 16px 14px, #fff3bb 48%, #e8ae51 78%, transparent 99%),
+      radial-gradient(ellipse 5px 8px at 48px 18px, #ffc0b7 48%, #d25b60 78%, transparent 99%),
+      radial-gradient(ellipse 5px 8px at 80px 14px, #c6f5da 48%, #6cb994 78%, transparent 99%),
+      radial-gradient(ellipse 55px 12px at 48px 0, transparent 74%, #ae9160 80%, transparent 90%);
+    background-size: 96px 32px;
+  }
+  h1, .door .number { font-family: Georgia, serif; color: #ffe6ac; }
+  h1 { animation: none; text-shadow: 0 2px 8px #371120; }
+  .subtitle { color: #f2d6bf; }
+  .door {
+    --paper: #165342; border: 2px solid #d4b77b; border-radius: 9px;
+    background: repeating-linear-gradient(45deg, transparent 0 9px, #ffffff08 9px 10px), var(--paper);
+  }
+  .door:nth-child(3n + 1):not(.completed) { --paper: #792e40; }
+  .door:nth-child(3n):not(.completed) { --paper: #235664; }
+  .door::before {
+    content: ''; position: absolute; inset: 5px; border: 1px dashed #e7cc916e;
+    border-radius: 4px; pointer-events: none;
+  }
+  .door.locked { opacity: .78; filter: saturate(.7); }
+  .door .status { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    body::before, .door { animation: none !important; }
+    .door { transition: none; }
+  }
 </style>
 </head>
 <body>

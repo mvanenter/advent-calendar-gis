@@ -2,9 +2,11 @@
 
 Interactive daily map challenges using Leaflet.
 
-## Map tiles
-Uses OSM France tiles (`tile.openstreetmap.fr/osmfr`) to avoid the official OSM 403 tile blocks.
+## Features
+- Festive CSS with falling snow, glow effects, and animated doors
+- Search bar to filter by day number or challenge title
+- MapTiler tiles (injected from `MAPTILER_KEY` secret) with OSM France fallback
+- Progress saved in localStorage
 
-Open `index.html` in a browser (or enable GitHub Pages) to use the calendar.
-
-Doors unlock based on the current date in December.
+## Deploy
+Push to `main` or run the Actions workflow. Site: https://mvanenter.github.io/advent-calendar-gis/

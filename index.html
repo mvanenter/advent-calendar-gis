@@ -634,6 +634,10 @@ function openChallenge(c) {
   document.getElementById('feedback').textContent = '';
   document.getElementById('feedback').className = 'feedback';
   document.getElementById('controls').innerHTML = `
+    <div style="display:flex; gap:8px; width:100%; margin-bottom:8px;">
+      <input type="text" id="mapSearch" placeholder="Search a place (e.g. Paris, Everest, Fiji)..." style="flex:1; padding:10px; border-radius:8px; border:1px solid #3a5a7a; background:#1a2a4a; color:#fff;">
+      <button onclick="searchMap()">🔍 Locate</button>
+    </div>
     <button onclick="checkAnswer()">Check My Location</button>
     <button onclick="clearMarker()" style="background:#555">Clear Marker</button>
   `;
@@ -671,6 +675,28 @@ function openChallenge(c) {
     });
     setTimeout(() => map.invalidateSize(), 100);
   }, 50);
+}
+
+function searchMap() {
+  const query = document.getElementById('mapSearch').value.trim();
+  if (!query || !map) return;
+
+  const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=1`;
+  fetch(url)
+    .then(res => res.json())
+    .then(data => {
+      if (data && data.length > 0) {
+        const lat = parseFloat(data[0].lat);
+        const lon = parseFloat(data[0].lon);
+        map.flyTo([lat, lon], 10);
+        if (clickMarker) map.removeLayer(clickMarker);
+        clickMarker = L.marker([lat, lon]).addTo(map)
+          .bindPopup(data[0].display_name).openPopup();
+      } else {
+        showFeedback('No location found. Try a different search.', false);
+      }
+    })
+    .catch(() => showFeedback('Search failed. Please try again.', false));
 }
 
 function clearMarker() {
